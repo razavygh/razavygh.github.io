@@ -35,10 +35,10 @@ a:hover{background-size:100% 1px}
 
 /* ---------- Sidebar ---------- */
 aside{position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:none;padding:34px 40px 22px 48px;border-right:1px solid var(--rule);display:flex;flex-direction:column}
-.seal{flex:none;width:92px;height:92px;border-radius:50%;border:1px solid var(--brass);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:22px}
+.seal{flex:none;width:132px;height:132px;border-radius:50%;border:1px solid var(--brass);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:22px}
 .seal::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--navy)}
 .seal span{position:relative;color:#f1e9d8;font:500 1.75rem/1 var(--serif-d);letter-spacing:.06em}
-.seal img{position:relative;width:80px;height:80px;border-radius:50%;object-fit:cover}
+.seal img{position:relative;width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 40%}
 aside h1{font:600 2.05rem/1.08 var(--serif-d);color:var(--ink);margin:0 0 4px;letter-spacing:-.005em}
 aside h1 em{font-weight:500;color:var(--brass)}
 .title{font:500 .78rem/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
@@ -79,6 +79,9 @@ p{margin:0 0 1.05em}
 
 /* Research */
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.projects.single{grid-template-columns:1fr}
+.projects.single .proj{padding:32px 34px 28px}
+.projects.single .proj p{font-size:1rem}
 .proj{background:var(--panel);padding:26px 26px 22px;border-top:2px solid var(--navy);transition:transform .25s,box-shadow .25s}
 .proj:hover{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(23,48,74,.45)}
 .proj .num{font:500 .72rem/1 var(--sans);letter-spacing:.18em;color:var(--brass);margin-bottom:12px}
@@ -159,8 +162,7 @@ footer{padding:30px 0 10px;font:400 .8rem/1.5 var(--sans);color:var(--faint);dis
 
 <!-- ======================= SIDEBAR ======================= -->
 <aside>
-  <!-- To add a photo: upload photo.jpg to the repository and replace <span>SGR</span> with <img src="photo.jpg" alt="Omid Razavi"> -->
-  <div class="seal"><span>SGR</span></div>
+  <div class="seal"><img src="photo.jpg" alt="Seyed Ghasem (Omid) Razavi"></div>
   <h1>Seyed Ghasem <em>(Omid)</em> Razavi</h1>
   <div class="title">Ph.D. Student · Engineering Systems</div>
   <p class="affil">The Pennsylvania State University, Harrisburg<br>School of Science, Engineering, and Technology</p>
@@ -169,6 +171,7 @@ footer{padding:30px 0 10px;font:400 .8rem/1.5 var(--sans);color:var(--faint);dis
     <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg><a href="mailto:sbr5841@psu.edu">sbr5841@psu.edu</a></li>
     <li><svg viewBox="0 0 24 24"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg><a href="https://scholar.google.com/citations?user=1Af0sUIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
     <li><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.3 5.6 2.6 5.6 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2v3.5"/></svg><a href="https://github.com/razavygh" target="_blank" rel="noopener">github.com/razavygh</a></li>
+    <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/omid-ghasem-razavi-43280b154/" target="_blank" rel="noopener">LinkedIn</a></li>
     <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Harrisburg, Pennsylvania</li>
   </ul>
 
@@ -177,13 +180,8 @@ footer{padding:30px 0 10px;font:400 .8rem/1.5 var(--sans);color:var(--faint);dis
     <a href="#news">News</a>
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
-    <a href="#cv">Curriculum Vitae</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="cv-btn" href="cv.pdf" target="_blank" rel="noopener">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-    Download CV
-  </a>
 </aside>
 
 <!-- ======================= MAIN ======================= -->
@@ -230,30 +228,11 @@ footer{padding:30px 0 10px;font:400 .8rem/1.5 var(--sans);color:var(--faint);dis
   <section id="research">
     <div class="kicker">Current Work</div>
     <h2>Research</h2>
-    <div class="projects">
+    <div class="projects single">
       <div class="proj">
-        <div class="num">01</div>
-        <h3>Flood Mitigation in Developed Urban Areas</h3>
+        <h3>Urban Flood Mitigation in Highly Developed Areas</h3>
         <p>SWMM/PCSWMM hydrologic and hydraulic models evaluating flood-mitigation strategies, including the effects of rainfall pattern, soil compaction, and low impact development (LID) practices under various storms.</p>
         <div class="status">EWRI Congress 2026 · LID Conference 2026</div>
-      </div>
-      <div class="proj">
-        <div class="num">02</div>
-        <h3>Optimizing Green Stormwater Infrastructure</h3>
-        <p>A source-area-based, feasibility-constrained optimization framework for green stormwater infrastructure that improves urban drainage performance.</p>
-        <div class="status">Under review · Journal of Flood Risk Management</div>
-      </div>
-      <div class="proj">
-        <div class="num">03</div>
-        <h3>Testing Infiltration Recovery</h3>
-        <p>A simulation framework that tests infiltration-recovery assumptions and discriminates between competing infiltration models.</p>
-        <div class="status">Under review · Water Resources Research</div>
-      </div>
-      <div class="proj">
-        <div class="num">04</div>
-        <h3>Infiltration from Sensor Data</h3>
-        <p>Deriving Horton infiltration parameters from a single soil-moisture sensor, and integrating urban-development impacts on infiltration into hydraulic and flood models.</p>
-        <div class="status">EWRI Congress 2026</div>
       </div>
     </div>
   </section>
@@ -367,115 +346,6 @@ footer{padding:30px 0 10px;font:400 .8rem/1.5 var(--sans);color:var(--faint);dis
     </div>
   </section>
 
-  <!-- CV -->
-  <section id="cv">
-    <div class="kicker">Curriculum Vitae</div>
-    <h2>Curriculum Vitae</h2>
-
-    <div class="cv-block">
-      <h3>Education</h3>
-      <div>
-        <div class="entry"><div class="row"><span class="role">Ph.D. in Engineering Systems</span><span class="date">Expected 2029</span></div><div class="org">The Pennsylvania State University, Harrisburg, PA, USA</div><div class="note">GPA: 4.00 / 4.00</div></div>
-        <div class="entry"><div class="row"><span class="role">M.Sc. in Civil and Environmental Engineering</span><span class="date">2020</span></div><div class="org">University of Tehran, Tehran, Iran</div><div class="note">GPA: 3.77 / 4.00 (16.88 / 20)</div></div>
-        <div class="entry"><div class="row"><span class="role">B.Sc. in Civil Engineering</span><span class="date">2017</span></div><div class="org">Babol Noshirvani University of Technology, Babol, Iran</div></div>
-      </div>
-    </div>
-
-    <div class="cv-block">
-      <h3>Research Experience</h3>
-      <div>
-        <div class="entry">
-          <div class="row"><span class="role">Graduate Research Assistant</span><span class="date">2025 – Present</span></div>
-          <div class="org">The Pennsylvania State University, Harrisburg, PA, USA</div>
-          <ul>
-            <li>Develop SWMM/PCSWMM-based hydrologic and hydraulic models to evaluate flood-mitigation strategies in a highly developed urban area, assessing the effects of rainfall pattern, soil compaction, and LID practices under various storms.</li>
-            <li>Formulate a source-area-based, feasibility-constrained optimization framework for green stormwater infrastructure to improve urban drainage performance.</li>
-            <li>Build a simulation framework that tests infiltration-recovery assumptions and discriminates between competing infiltration models.</li>
-            <li>Derive Horton infiltration equation parameters from a single soil-moisture sensor and integrate urban-development impacts on infiltration into hydraulic and flood models.</li>
-            <li>Contributed to an international benchmark comparison of nature-based retrofitting strategies for urban drainage networks (<em>Water Research</em>, 2026).</li>
-          </ul>
-        </div>
-        <div class="entry">
-          <div class="row"><span class="role">Graduate Researcher (M.Sc. Thesis)</span><span class="date">2017 – 2020</span></div>
-          <div class="org">University of Tehran, Tehran, Iran</div>
-          <ul>
-            <li>Developed optimal consequence-management strategies for pollution intrusion into water distribution networks, accounting for demand variation and pipeline leakage.</li>
-            <li>Assessed community resilience and consequence management of pollution intrusion in a water distribution network case study.</li>
-            <li>Co-authored a book chapter on rainwater harvesting and green roofs (Wiley, 2021).</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="cv-block">
-      <h3>Teaching &amp; Mentoring</h3>
-      <div>
-        <div class="entry"><div class="row"><span class="role">Research Mentor, Graduate and Undergraduate Students</span><span class="date">Fall 2026</span></div><div class="org">Penn State Harrisburg</div><div class="note">Mentees: Noshin Tarannum, Blake Wolfe, and Nathan Donahue.</div></div>
-        <div class="entry"><div class="row"><span class="role">Research Mentor, Undergraduate Student</span><span class="date">Spring 2026</span></div><div class="org">Penn State Harrisburg</div><div class="note">Mentee: Olga Belousov.</div></div>
-        <div class="entry"><div class="row"><span class="role">Teaching Assistant, Fluid Mechanics</span><span class="date">Spring 2026</span></div><div class="org">Penn State Harrisburg</div></div>
-        <div class="entry"><div class="row"><span class="role">Lecturer, Hydraulics of Open Channel Flow and Fluid Mechanics</span><span class="date">2023 – 2025</span></div><div class="org">Salehan Institute of Higher Education, Qaemshahr, Iran</div></div>
-        <div class="entry"><div class="row"><span class="role">Online English Instructor</span><span class="date">2023 – 2025</span></div><div class="org">Rah Amuz Danesh Iranian (CLE) Language Institute, Iran</div></div>
-        <div class="entry"><div class="row"><span class="role">Teaching Assistant, Concrete Structures Design</span><span class="date">2016 – 2017</span></div><div class="org">Babol Noshirvani University of Technology</div></div>
-        <div class="entry"><div class="row"><span class="role">Teaching Assistant, Strength of Materials and Steel Structures Design</span><span class="date">2015 – 2016</span></div><div class="org">Babol Noshirvani University of Technology</div></div>
-      </div>
-    </div>
-
-    <div class="cv-block">
-      <h3>Awards &amp; Certificates</h3>
-      <ul class="awards">
-        <li><span class="y">2026</span><span>ASCE Central Pennsylvania Section Student Scholarship Recipient</span></li>
-        <li><span class="y">2026</span><span>Graduate Assistant Teaching Academy Program, Penn State Harrisburg</span></li>
-        <li><span class="y">2025</span><span>Full Scholarship, Ph.D. in Engineering Systems Program, Penn State Harrisburg</span></li>
-        <li><span class="y">2022</span><span>First Place, “Best Ideas” Competition (Water Loss Subgroup), Iran Water and Wastewater Association</span></li>
-        <li><span class="y">2020</span><span>Top Mark in M.Sc. Thesis, School of Civil Engineering, University of Tehran</span></li>
-        <li><span class="y">2019</span><span>First Place, “Recall for Practical Reusing Greywater Ideas in Urban Areas” Competition, Iran Water and Wastewater Association</span></li>
-        <li><span class="y">2019</span><span>Participation Certificate, Cewas Switzerland Water Business Ideation Workshop, University of Tehran</span></li>
-        <li><span class="y">2017</span><span>Full Scholarship, M.Sc. Program, School of Civil Engineering, University of Tehran</span></li>
-      </ul>
-    </div>
-
-    <div class="cv-block">
-      <h3>Service &amp; Leadership</h3>
-      <div>
-        <div class="entry"><div class="row"><span class="role">Graduate Council Member</span><span class="date">2026 – 2027</span></div><div class="org">Penn State Harrisburg</div><div class="note">Selected to serve on the University Graduate Council, which provides institutional oversight and decision-making on graduate education matters following the restructuring of the Assistant Dean for Graduate Studies role.</div></div>
-        <div class="entry"><div class="row"><span class="role">President, Graduate and Professional Student Council (GPSC)</span><span class="date">2026 – 2027</span></div><div class="org">Penn State Harrisburg</div></div>
-        <div class="entry"><div class="row"><span class="role">Paper and Abstract Reviewer</span><span class="date">March 2027</span></div><div class="org">ASCE Mega Conference, Philadelphia, PA</div></div>
-        <div class="entry"><div class="row"><span class="role">Reviewer</span><span class="date">April 2026</span></div><div class="org">Penn State Undergraduate Research Exhibition</div></div>
-        <div class="entry"><div class="row"><span class="role">Volunteer Global Ambassador</span><span class="date"></span></div><div class="org">Penn State Harrisburg</div><div class="note">Supported international students and assisted with the organization of international and cross-cultural events on campus.</div></div>
-      </div>
-    </div>
-
-    <div class="cv-block">
-      <h3>Professional Experience</h3>
-      <div>
-        <div class="entry"><div class="row"><span class="role">Executive Member, 2nd National Conference on Water Consumption Management, Loss Reduction and Reuse</span><span class="date">2019</span></div><div class="org">University of Tehran, Tehran, Iran</div></div>
-        <div class="entry"><div class="row"><span class="role">Intern, Shahr-Ashoob3 Construction Project</span><span class="date">2016</span></div><div class="org">Kanigeran Company, Sari, Iran</div></div>
-      </div>
-    </div>
-
-    <div class="cv-block">
-      <h3>Memberships</h3>
-      <ul class="plain">
-        <li>American Society of Civil Engineers (ASCE), Student Member</li>
-        <li>Environmental and Water Resources Institute (EWRI), ASCE</li>
-        <li>ASCE Central Pennsylvania Section</li>
-        <li>ASCE-EWRI UWRRC Stormwater Modeling Committee, Member</li>
-        <li>Iran Water and Wastewater Association (IWWA)</li>
-      </ul>
-    </div>
-
-    <div class="cv-block">
-      <h3>Skills &amp; Languages</h3>
-      <dl class="skills">
-        <dt>Hydrologic / Hydraulic Modeling</dt><dd>SWMM, PCSWMM, EPANET, WaterGEMS, SewerGEMS</dd>
-        <dt>Programming &amp; Data Analysis</dt><dd>Python, MATLAB, Excel/VBA, Minitab, SPSS</dd>
-        <dt>Engineering / CAD</dt><dd>Civil 3D, AutoCAD, ETABS</dd>
-        <dt>Other Software</dt><dd>Mendeley, Expert Choice, Microsoft Office</dd>
-        <dt>Languages</dt><dd>Persian (Native), English (Fluent), French (A1)</dd>
-      </dl>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section id="contact">
     <div class="kicker">Get in Touch</div>
@@ -484,7 +354,7 @@ footer{padding:30px 0 10px;font:400 .8rem/1.5 var(--sans);color:var(--faint);dis
     <div class="contact-cards">
       <a class="ccard" href="mailto:sbr5841@psu.edu"><small>Email</small><span>sbr5841@psu.edu</span></a>
       <a class="ccard" href="https://scholar.google.com/citations?user=1Af0sUIAAAAJ&hl=en" target="_blank" rel="noopener"><small>Scholar</small><span>Google Scholar profile</span></a>
-      <a class="ccard" href="cv.pdf" target="_blank" rel="noopener"><small>CV</small><span>Download PDF</span></a>
+      <a class="ccard" href="https://www.linkedin.com/in/omid-ghasem-razavi-43280b154/" target="_blank" rel="noopener"><small>LinkedIn</small><span>Omid Ghasem Razavi</span></a>
     </div>
     <footer><span>© 2026 Seyed Ghasem Razavi</span><span>Penn State Harrisburg</span></footer>
   </section>
