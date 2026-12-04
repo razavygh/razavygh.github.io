@@ -3,237 +3,499 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seyed Ghasem (Omid) Razavi</title>
-<meta name="description" content="Seyed Ghasem (Omid) Razavi — PhD student at Penn State Harrisburg working on stormwater management, urban flooding, water distribution networks and community resilience.">
+<title>Seyed Ghasem (Omid) Razavi · Penn State Harrisburg</title>
+<meta name="description" content="Seyed Ghasem (Omid) Razavi, Ph.D. student in Engineering Systems at Penn State Harrisburg. Research in urban hydrology, stormwater management, green stormwater infrastructure, and water infrastructure resilience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#1b2430; --muted:#5d6876; --line:#e4e0d8; --paper:#fbfaf7;
-    --accent:#1f4e5f; --accent-soft:#e8f0f2; --gold:#a8874a;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-  a:hover{border-bottom-color:var(--accent)}
-  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+:root{
+  --ink:#16202e;
+  --body:#2c3644;
+  --muted:#6b7380;
+  --faint:#9aa1ab;
+  --rule:#e3ddd2;
+  --paper:#fbf9f5;
+  --panel:#f4f0e8;
+  --navy:#17304a;
+  --brass:#9a7638;
+  --serif-d:"Cormorant Garamond",Georgia,serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--body);font:17px/1.72 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--navy);text-decoration:none;background-image:linear-gradient(var(--brass),var(--brass));background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s}
+a:hover{background-size:100% 1px}
+::selection{background:#e9dfc9}
 
-  /* Nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav-inner{max-width:960px;margin:0 auto;padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
-  .brand{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;color:var(--ink);border:0}
-  .links a{margin-left:26px;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:0}
-  .links a:hover{color:var(--accent)}
+/* ---------- Layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;min-height:100vh}
 
-  main{max-width:960px;margin:0 auto;padding:0 28px}
-  section{padding:72px 0;border-bottom:1px solid var(--line)}
-  section:last-of-type{border-bottom:0}
-  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
-  h2{font-size:2.3rem;margin-bottom:28px}
+/* ---------- Sidebar ---------- */
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:64px 40px 40px 48px;border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.seal{width:112px;height:112px;border-radius:50%;border:1px solid var(--brass);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:28px}
+.seal::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--navy)}
+.seal span{position:relative;color:#f1e9d8;font:500 2.1rem/1 var(--serif-d);letter-spacing:.06em}
+.seal img{position:relative;width:100px;height:100px;border-radius:50%;object-fit:cover}
+aside h1{font:600 2.05rem/1.08 var(--serif-d);color:var(--ink);margin:0 0 4px;letter-spacing:-.005em}
+aside h1 em{font-weight:500;color:var(--brass)}
+.title{font:500 .78rem/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.affil{font-size:.95rem;line-height:1.5;color:var(--body);margin:0 0 22px}
+.contact-list{list-style:none;margin:0 0 30px;padding:0;font:400 .86rem/1.4 var(--sans)}
+.contact-list li{margin:0 0 9px;display:flex;gap:10px;align-items:center}
+.contact-list svg{width:15px;height:15px;flex:none;stroke:var(--brass);fill:none;stroke-width:1.6}
+nav.toc{border-top:1px solid var(--rule);padding-top:22px;margin-top:auto}
+nav.toc a{display:block;font:500 .78rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:9px 0;background:none;transition:color .2s,padding .2s}
+nav.toc a:hover,nav.toc a.active{color:var(--navy);padding-left:10px}
+nav.toc a.active{box-shadow:inset 2px 0 0 var(--brass)}
+.cv-btn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:11px 18px;border:1px solid var(--navy);color:var(--navy);font:600 .76rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:none;transition:background .2s,color .2s;align-self:flex-start}
+.cv-btn:hover{background:var(--navy);color:#fff}
 
-  /* Hero */
-  .hero{display:grid;grid-template-columns:220px 1fr;gap:56px;align-items:center;padding:88px 0 72px}
-  .monogram{width:220px;height:220px;border-radius:50%;background:linear-gradient(145deg,var(--accent),#14323d);display:flex;align-items:center;justify-content:center;color:#f3efe6;font-family:"Cormorant Garamond",serif;font-size:4.2rem;letter-spacing:.04em;box-shadow:0 18px 40px -18px rgba(20,50,61,.55)}
-  .monogram img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-  .hero h1{font-size:3.2rem;margin-bottom:6px}
-  .hero h1 span{font-style:italic;color:var(--accent);font-weight:500}
-  .role{color:var(--muted);font-size:1.05rem;margin:0 0 20px}
-  .hero p{margin:0 0 22px;max-width:56ch}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-  .tag{background:var(--accent-soft);color:var(--accent);font-size:.82rem;padding:5px 12px;border-radius:999px}
-  .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:10px 20px;border:1px solid var(--accent);border-radius:4px;font-size:.88rem;font-weight:500;letter-spacing:.02em}
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn:hover{border-bottom-color:var(--accent);opacity:.88}
+/* ---------- Main ---------- */
+main{padding:64px 64px 40px 72px;max-width:860px}
+section{padding:0 0 64px;margin-bottom:64px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0;margin-bottom:0}
+.kicker{font:600 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";height:1px;width:42px;background:var(--brass);opacity:.6}
+h2{font:600 2.6rem/1.1 var(--serif-d);color:var(--ink);margin:0 0 30px;letter-spacing:-.01em}
+h3{font:600 1.45rem/1.25 var(--serif-d);color:var(--ink);margin:0}
+p{margin:0 0 1.05em}
+.lead{font-size:1.2rem;line-height:1.65;color:var(--ink)}
+.lead::first-letter{font:600 3.6rem/.8 var(--serif-d);float:left;margin:.08em .1em 0 0;color:var(--navy)}
 
-  /* News */
-  .news{list-style:none;margin:0;padding:0}
-  .news li{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:16px 0;border-top:1px dashed var(--line)}
-  .news li:first-child{border-top:0}
-  .date{font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:var(--gold);font-weight:600}
+.interests{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px;margin-top:28px;padding:22px 0 0;border-top:1px solid var(--rule)}
+.interests div{font:400 .92rem/1.5 var(--sans);color:var(--body);padding:8px 0 8px 18px;position:relative}
+.interests div::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border:1px solid var(--brass);transform:rotate(45deg)}
 
-  /* Publications */
-  .year{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--muted);margin:30px 0 8px}
-  .year:first-of-type{margin-top:0}
-  .pub{padding:16px 0 16px 20px;border-left:2px solid var(--line);margin-bottom:6px;transition:border-color .2s}
-  .pub:hover{border-left-color:var(--accent)}
-  .pub-title{font-weight:600;margin-bottom:2px}
-  .pub-authors{color:var(--muted);font-size:.93rem}
-  .pub-authors b{color:var(--ink);font-weight:600}
-  .pub-venue{font-style:italic;font-size:.93rem}
-  .kind{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:8px;font-style:normal}
+/* News */
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:120px 1fr;gap:28px;padding:15px 0;border-bottom:1px dotted var(--rule)}
+.news li:last-child{border-bottom:0}
+.news .when{font:600 .74rem/1.9 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.news .what{font-size:1rem}
 
-  /* CV */
-  .cv-grid{display:grid;grid-template-columns:200px 1fr;gap:12px 40px}
-  .cv-grid h3{font-size:1.35rem;color:var(--accent)}
-  .cv-item{margin-bottom:18px}
-  .cv-item strong{display:block}
-  .cv-item span{color:var(--muted);font-size:.93rem}
-  .collab{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 30px}
+/* Research */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.proj{background:var(--panel);padding:26px 26px 22px;border-top:2px solid var(--navy);transition:transform .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(23,48,74,.45)}
+.proj .num{font:500 .72rem/1 var(--sans);letter-spacing:.18em;color:var(--brass);margin-bottom:12px}
+.proj h3{font-size:1.32rem;margin-bottom:10px}
+.proj p{font-size:.93rem;line-height:1.6;margin:0 0 12px}
+.proj .status{font:500 .74rem/1.4 var(--sans);color:var(--muted);font-style:normal}
 
-  /* Contact */
-  .contact{display:flex;flex-wrap:wrap;gap:14px}
-  footer{max-width:960px;margin:0 auto;padding:30px 28px 50px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+/* Publications */
+.pub-group{margin-bottom:36px}
+.pub-group:last-child{margin-bottom:0}
+.pub-group h3{font:600 .76rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.pub{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 0;border-bottom:1px dotted var(--rule)}
+.pub:last-child{border-bottom:0}
+.pub .yr{font:600 1.3rem/1.3 var(--serif-d);color:var(--brass)}
+.pub .t{font-weight:600;color:var(--ink);line-height:1.45;margin-bottom:4px}
+.pub .a{font-size:.93rem;color:var(--muted);line-height:1.5}
+.pub .a b{color:var(--ink);font-weight:600}
+.pub .v{font-size:.93rem;font-style:italic;margin-top:2px}
+.pub .links{margin-top:8px;display:flex;gap:8px}
+.chip{font:600 .66rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--rule);color:var(--navy);background:none;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--navy);background:#fff}
+.chip.review{color:var(--brass);border-color:#e6d6b5}
 
-  @media (max-width:760px){
-    .links{display:none}
-    .hero{grid-template-columns:1fr;gap:30px;padding-top:56px;text-align:left}
-    .monogram{width:150px;height:150px;font-size:3rem}
-    .hero h1{font-size:2.5rem}
-    .news li,.cv-grid{grid-template-columns:1fr;gap:4px}
-    .cv-grid h3{margin-top:18px}
-  }
+/* CV */
+.cv-block{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.cv-block:first-of-type{padding-top:0}
+.cv-block:last-of-type{border-bottom:0}
+.cv-block>h3{font:600 .74rem/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.entry{margin-bottom:18px}
+.entry:last-child{margin-bottom:0}
+.entry .row{display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.entry .role{font-weight:600;color:var(--ink)}
+.entry .date{font:500 .8rem/1.4 var(--sans);color:var(--muted);white-space:nowrap}
+.entry .org{font-size:.95rem;font-style:italic;color:var(--muted)}
+.entry ul{margin:8px 0 0;padding-left:18px;font-size:.95rem}
+.entry li{margin-bottom:5px}
+.entry li::marker{color:var(--brass)}
+.entry .note{font-size:.93rem;margin-top:4px}
+.awards{list-style:none;margin:0;padding:0}
+.awards li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:6px 0;font-size:.95rem}
+.awards .y{font:600 .8rem/1.9 var(--sans);color:var(--brass)}
+.skills{display:grid;grid-template-columns:190px 1fr;gap:8px 18px;font-size:.95rem}
+.skills dt{font:500 .82rem/1.75 var(--sans);color:var(--ink)}
+.skills dd{margin:0}
+.plain{list-style:none;margin:0;padding:0;font-size:.95rem}
+.plain li{padding:3px 0}
+
+/* Contact */
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ccard{border:1px solid var(--rule);padding:22px;background:none;transition:border-color .2s,background .2s}
+.ccard:hover{border-color:var(--navy);background:#fff}
+.ccard small{display:block;font:600 .7rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+.ccard span{font-size:1rem;color:var(--ink);word-break:break-word}
+
+footer{padding:30px 0 10px;font:400 .8rem/1.5 var(--sans);color:var(--faint);display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:40px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:44px 28px 28px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+  nav.toc a{padding:6px 0}
+  nav.toc a:hover,nav.toc a.active{padding-left:0;box-shadow:none}
+  main{padding:44px 28px 30px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  h2{font-size:2.1rem}
+  .projects,.interests,.contact-cards{grid-template-columns:1fr}
+  .news li,.cv-block,.skills{grid-template-columns:1fr;gap:4px}
+  .pub{grid-template-columns:1fr;gap:2px}
+  .entry .row{flex-direction:column;gap:0}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<nav>
-  <div class="nav-inner">
-    <a class="brand" href="#top">S. G. Razavi</a>
-    <div class="links">
-      <a href="#news">News</a>
-      <a href="#publications">Publications</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
+<!-- ======================= SIDEBAR ======================= -->
+<aside>
+  <!-- To add a photo: upload photo.jpg to the repository and replace <span>SGR</span> with <img src="photo.jpg" alt="Omid Razavi"> -->
+  <div class="seal"><span>SGR</span></div>
+  <h1>Seyed Ghasem <em>(Omid)</em> Razavi</h1>
+  <div class="title">Ph.D. Student · Engineering Systems</div>
+  <p class="affil">The Pennsylvania State University, Harrisburg<br>School of Science, Engineering, and Technology</p>
+
+  <ul class="contact-list">
+    <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg><a href="mailto:sbr5841@psu.edu">sbr5841@psu.edu</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg><a href="https://scholar.google.com/citations?user=1Af0sUIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.3 5.6 2.6 5.6 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2v3.5"/></svg><a href="https://github.com/razavygh" target="_blank" rel="noopener">github.com/razavygh</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Harrisburg, Pennsylvania</li>
+  </ul>
+
+  <nav class="toc">
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#cv">Curriculum Vitae</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="cv-btn" href="cv.pdf" target="_blank" rel="noopener">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+    Download CV
+  </a>
+</aside>
+
+<!-- ======================= MAIN ======================= -->
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="kicker">About</div>
+    <h2>Urban hydrology &amp; stormwater.</h2>
+    <p class="lead">I am a Ph.D. student in Engineering Systems at The Pennsylvania State University, Harrisburg, where I work as a Graduate Research Assistant. My research centers on urban hydrology and stormwater management: modeling flood-mitigation strategies in highly developed urban areas, optimizing green stormwater infrastructure, and understanding infiltration and soil-moisture processes.</p>
+    <p>Before Penn State, I earned my M.Sc. in Civil and Environmental Engineering at the University of Tehran, where my thesis on optimal consequence management of pollution intrusion into water distribution networks, accounting for demand variation and pipeline leakage, received the top mark in the School of Civil Engineering. I hold a B.Sc. in Civil Engineering from Babol Noshirvani University of Technology.</p>
+    <p>Alongside research, I serve as President of the Graduate and Professional Student Council at Penn State Harrisburg and as a member of the University Graduate Council.</p>
+
+    <div class="interests">
+      <div>Urban hydrology &amp; stormwater management</div>
+      <div>Green stormwater infrastructure &amp; nature-based solutions</div>
+      <div>Urban drainage modeling &amp; optimization</div>
+      <div>Infiltration &amp; soil-moisture processes</div>
+      <div>Water infrastructure resilience</div>
+      <div>Water distribution network design &amp; management</div>
     </div>
-  </div>
-</nav>
+  </section>
 
-<main id="top">
-
-  <!-- ===================== ABOUT ===================== -->
-  <header class="hero">
-    <!-- To use a photo: upload photo.jpg to the repo and replace "SGR" below with <img src="photo.jpg" alt="Seyed Ghasem Razavi"> -->
-    <div class="monogram">SGR</div>
-    <div>
-      <h1>Seyed Ghasem <span>(Omid)</span> Razavi</h1>
-      <p class="role">PhD Student · School of Science, Engineering, and Technology · Penn State Harrisburg</p>
-      <p>I work on urban water systems, including stormwater management, flood mitigation in highly developed urban areas, low impact development (LID) practices, and the resilience of water distribution networks to pollution intrusion.</p>
-      <div class="tags">
-        <span class="tag">Stormwater Management</span>
-        <span class="tag">Water Distribution Networks</span>
-        <span class="tag">Community Resilience</span>
-        <span class="tag">Green Roofs</span>
-      </div>
-      <div class="btns">
-        <a class="btn primary" href="https://scholar.google.com/citations?user=1Af0sUIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-        <a class="btn" href="#cv">Curriculum Vitae</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================== NEWS ===================== -->
-  <!-- To add news: copy one <li> block, put it at the TOP of the list, and edit the date and text. -->
+  <!-- NEWS -->
+  <!-- To add news: copy one <li>…</li> block, paste it at the TOP of the list, and edit the date and text. -->
   <section id="news">
-    <div class="eyebrow">Latest</div>
+    <div class="kicker">Latest</div>
     <h2>News</h2>
     <ul class="news">
-      <li>
-        <div class="date">2026</div>
-        <div>Paper <em>“Modeling Strategies for Flood Mitigation in a Highly-Developed Urban Area”</em> (with S. E. Clark and B. Adhikari) published in the proceedings of the <strong>World Environmental and Water Resources Congress 2026</strong>.</div>
-      </li>
-      <li>
-        <div class="date">2026</div>
-        <div>Work on LID performance under various storms (with S. E. Clark) presented at the <strong>International Low Impact Development Conference</strong>, Jacksonville, FL.</div>
-      </li>
-      <li>
-        <div class="date">2026</div>
-        <div>Co-authored benchmark study on retrofitting urban drainage networks with nature-based solutions published in <strong>Water Research</strong>.</div>
-      </li>
+      <li><div class="when">Mar 2027</div><div class="what">Serving as a paper and abstract reviewer for the <strong>ASCE Mega Conference</strong> in Philadelphia, PA.</div></li>
+      <li><div class="when">Fall 2026</div><div class="what">Mentoring three graduate and undergraduate researchers: Noshin Tarannum, Blake Wolfe, and Nathan Donahue.</div></li>
+      <li><div class="when">2026</div><div class="what">Serving as <strong>President of the Graduate and Professional Student Council (GPSC)</strong> at Penn State Harrisburg for 2026–2027, and selected to the <strong>University Graduate Council</strong>.</div></li>
+      <li><div class="when">2026</div><div class="what">Received the <strong>ASCE Central Pennsylvania Section Student Scholarship</strong>.</div></li>
+      <li><div class="when">2026</div><div class="what">Two first-author manuscripts under review, at <em>Water Resources Research</em> and the <em>Journal of Flood Risk Management</em>.</div></li>
+      <li><div class="when">2026</div><div class="what">Three papers at the <strong>ASCE-EWRI World Environmental and Water Resources Congress</strong> in Mobile, AL.</div></li>
+      <li><div class="when">2026</div><div class="what">Paper on LID performance under various storms at the <strong>International Low Impact Development Conference</strong> in Jacksonville, FL.</div></li>
+      <li><div class="when">2026</div><div class="what">An international benchmark comparison of nature-based retrofitting strategies for urban drainage networks, to which I contributed, was published in <em>Water Research</em>.</div></li>
+      <li><div class="when">Spring 2026</div><div class="what">Teaching Assistant for Fluid Mechanics at Penn State Harrisburg, and joined the Graduate Assistant Teaching Academy Program.</div></li>
+      <li><div class="when">2025</div><div class="what">Began the Ph.D. in Engineering Systems at Penn State Harrisburg with a full scholarship.</div></li>
     </ul>
   </section>
 
-  <!-- ===================== PUBLICATIONS ===================== -->
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="kicker">Current Work</div>
+    <h2>Research</h2>
+    <div class="projects">
+      <div class="proj">
+        <div class="num">01</div>
+        <h3>Flood Mitigation in Developed Urban Areas</h3>
+        <p>SWMM/PCSWMM hydrologic and hydraulic models evaluating flood-mitigation strategies, including the effects of rainfall pattern, soil compaction, and low impact development (LID) practices under various storms.</p>
+        <div class="status">EWRI Congress 2026 · LID Conference 2026</div>
+      </div>
+      <div class="proj">
+        <div class="num">02</div>
+        <h3>Optimizing Green Stormwater Infrastructure</h3>
+        <p>A source-area-based, feasibility-constrained optimization framework for green stormwater infrastructure that improves urban drainage performance.</p>
+        <div class="status">Under review · Journal of Flood Risk Management</div>
+      </div>
+      <div class="proj">
+        <div class="num">03</div>
+        <h3>Testing Infiltration Recovery</h3>
+        <p>A simulation framework that tests infiltration-recovery assumptions and discriminates between competing infiltration models.</p>
+        <div class="status">Under review · Water Resources Research</div>
+      </div>
+      <div class="proj">
+        <div class="num">04</div>
+        <h3>Infiltration from Sensor Data</h3>
+        <p>Deriving Horton infiltration parameters from a single soil-moisture sensor, and integrating urban-development impacts on infiltration into hydraulic and flood models.</p>
+        <div class="status">EWRI Congress 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
   <section id="publications">
-    <div class="eyebrow">Research</div>
+    <div class="kicker">Scholarship</div>
     <h2>Publications</h2>
 
-    <div class="year">2026</div>
-    <div class="pub">
-      <div class="pub-title"><a href="https://scholar.google.com/scholar?q=%22The+combat+of+retrofitting+urban+drainage+networks+with+nature-based+solutions%22" target="_blank" rel="noopener">The combat of retrofitting urban drainage networks with nature-based solutions: a benchmark comparison</a></div>
-      <div class="pub-authors">R. Sitzenfrei, M. Oberascher, M. Rajabi, F. Funke, E. Andrusenko, Y. Back, et al. (incl. <b>S. G. Razavi</b>)</div>
-      <div class="pub-venue"><span class="kind">Journal</span>Water Research, 127138</div>
-    </div>
-    <div class="pub">
-      <div class="pub-title"><a href="https://scholar.google.com/scholar?q=%22Modeling+Strategies+for+Flood+Mitigation+in+a+Highly-Developed+Urban+Area%22" target="_blank" rel="noopener">Modeling Strategies for Flood Mitigation in a Highly-Developed Urban Area</a></div>
-      <div class="pub-authors"><b>S. G. Razavi</b>, S. E. Clark, B. Adhikari</div>
-      <div class="pub-venue"><span class="kind">Conference</span>World Environmental and Water Resources Congress 2026, pp. 622–635</div>
-    </div>
-    <div class="pub">
-      <div class="pub-title"><a href="https://scholar.google.com/scholar?q=%22Assessing+Low+Impact+Development+practices+performance+under+various+storms%22" target="_blank" rel="noopener">Assessing Low Impact Development practices performance under various storms in a highly-developed urban area</a></div>
-      <div class="pub-authors"><b>S. G. Razavi</b>, S. E. Clark</div>
-      <div class="pub-venue"><span class="kind">Conference</span>International Low Impact Development Conference, Jacksonville, FL</div>
-    </div>
-
-    <div class="year">2023</div>
-    <div class="pub">
-      <div class="pub-title"><a href="https://scholar.google.com/scholar?q=%22Community+resilience+and+consequence+management+of+pollution+intrusion+into+water+distribution+network%22" target="_blank" rel="noopener">Community resilience and consequence management of pollution intrusion into water distribution network: A case study</a></div>
-      <div class="pub-authors"><b>S. G. Razavi</b>, S. Nazif, M. Ghorbani</div>
-      <div class="pub-venue"><span class="kind">Journal</span>Society &amp; Natural Resources 36(7), 821–839</div>
-    </div>
-    <div class="pub">
-      <div class="pub-title"><a href="https://scholar.google.com/scholar?q=%22Optimal+consequence+management+of+pollution+intrusion+into+water+distribution+networks%22" target="_blank" rel="noopener">Optimal consequence management of pollution intrusion into water distribution networks considering demand variation and pipeline leakage: a case study</a></div>
-      <div class="pub-authors"><b>S. G. Razavi</b>, S. Nazif, M. Ghorbani</div>
-      <div class="pub-venue"><span class="kind">Journal</span>Journal of Hydroinformatics 25(6), 2177–2194</div>
-    </div>
-
-    <div class="year">2021</div>
-    <div class="pub">
-      <div class="pub-title"><a href="https://scholar.google.com/scholar?q=%22Rainwater+and+green+roofs%22+Nazif+Razavi" target="_blank" rel="noopener">Rainwater and green roofs</a></div>
-      <div class="pub-authors">S. Nazif, <b>S. G. Razavi</b>, P. Soleimani, S. Eslamian</div>
-      <div class="pub-venue"><span class="kind">Book chapter</span>Handbook of Water Harvesting and Conservation</div>
-    </div>
-  </section>
-
-  <!-- ===================== CV ===================== -->
-  <section id="cv">
-    <div class="eyebrow">Curriculum Vitae</div>
-    <h2>CV</h2>
-    <!-- To offer a PDF download: upload cv.pdf to the repo and add:  <a class="btn primary" href="cv.pdf">Download CV (PDF)</a> -->
-    <div class="cv-grid">
-      <h3>Education</h3>
-      <div>
-        <div class="cv-item">
-          <strong>PhD Student</strong>
-          <span>Pennsylvania State University — Penn State Harrisburg, School of Science, Engineering, and Technology</span>
+    <div class="pub-group">
+      <h3>Peer-Reviewed Journal Articles</h3>
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <div class="t">The combat of retrofitting urban drainage networks with nature-based solutions: A benchmark comparison</div>
+          <div class="a">Sitzenfrei, R., Oberascher, M., Rajabi, M., … <b>Razavi, S. G.</b>, … Yıldızlı, T.</div>
+          <div class="v">Water Research, 127138</div>
+          <div class="links"><a class="chip" href="https://doi.org/10.1016/j.watres.2026.127138" target="_blank" rel="noopener">DOI</a></div>
         </div>
       </div>
+      <div class="pub">
+        <div class="yr">2023</div>
+        <div>
+          <div class="t">Community resilience and consequence management of pollution intrusion into water distribution network: A case study</div>
+          <div class="a"><b>Razavi, S. G.</b>, Nazif, S., &amp; Ghorbani, M.</div>
+          <div class="v">Society &amp; Natural Resources, 36(7), 821–839</div>
+          <div class="links"><a class="chip" href="https://doi.org/10.1080/08941920.2023.2188501" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="yr">2023</div>
+        <div>
+          <div class="t">Optimal consequence management of pollution intrusion into water distribution networks considering demand variation and pipeline leakage: A case study</div>
+          <div class="a"><b>Razavi, S. G.</b>, Nazif, S., &amp; Ghorbani, M.</div>
+          <div class="v">Journal of Hydroinformatics, 25(6), 2177–2194</div>
+          <div class="links"><a class="chip" href="https://doi.org/10.2166/hydro.2023.003" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+      </div>
+    </div>
 
-      <h3>Research Interests</h3>
-      <div class="cv-item">Stormwater management · Urban flood mitigation · Low impact development · Water distribution networks · Community resilience · Green roofs</div>
+    <div class="pub-group">
+      <h3>Manuscripts Under Review</h3>
+      <div class="pub">
+        <div class="yr">—</div>
+        <div>
+          <div class="t">Testing infiltration recovery assumptions: A simulation framework for model discrimination</div>
+          <div class="a"><b>Razavi, S. G.</b>, Khezrimotlagh, D., Clark, S. E., &amp; Nasriani, H.</div>
+          <div class="v">Water Resources Research</div>
+          <div class="links"><span class="chip review">Under review</span></div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="yr">—</div>
+        <div>
+          <div class="t">Source-area-based and feasibility-constrained optimization of green stormwater infrastructure for urban drainage performance</div>
+          <div class="a"><b>Razavi, S. G.</b>, Clark, S. E., &amp; Adhikari, B.</div>
+          <div class="v">Journal of Flood Risk Management</div>
+          <div class="links"><span class="chip review">Under review</span></div>
+        </div>
+      </div>
+    </div>
 
-      <h3>Publications</h3>
-      <div class="cv-item">3 journal articles, 2 conference papers, 1 book chapter — <a href="#publications">see full list</a></div>
+    <div class="pub-group">
+      <h3>Book Chapter</h3>
+      <div class="pub">
+        <div class="yr">2021</div>
+        <div>
+          <div class="t">Rainwater and green roofs</div>
+          <div class="a">Nazif, S., <b>Razavi, S. G.</b>, Soleimani, P., &amp; Eslamian, S.</div>
+          <div class="v">In Handbook of Water Harvesting and Conservation: Basic Concepts and Fundamentals (pp. 355–372). John Wiley &amp; Sons</div>
+          <div class="links"><a class="chip" href="https://doi.org/10.1002/9781119478911.ch23" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+      </div>
+    </div>
 
-      <h3>Collaborators</h3>
-      <div class="collab">
-        <div class="cv-item"><strong>Shirley E. Clark</strong><span>Penn State Harrisburg</span></div>
-        <div class="cv-item"><strong>Bishwodeep Adhikari</strong><span>Penn State Harrisburg</span></div>
-        <div class="cv-item"><strong>Sara Nazif</strong><span>University of Tehran</span></div>
-        <div class="cv-item"><strong>Mehdi Ghorbani</strong><span>University of Tehran</span></div>
-        <div class="cv-item"><strong>Saeid Eslamian</strong><span>Isfahan University of Technology</span></div>
-        <div class="cv-item"><strong>Mohsen Rezaee</strong><span>University of Exeter</span></div>
+    <div class="pub-group">
+      <h3>Conference Proceedings &amp; Presentations</h3>
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <div class="t">Modeling strategies for flood mitigation in a highly developed urban area</div>
+          <div class="a"><b>Razavi, S. G.</b>, Clark, S. E., &amp; Adhikari, B.</div>
+          <div class="v">World Environmental and Water Resources Congress, Mobile, AL, USA</div>
+          <div class="links"><a class="chip" href="https://doi.org/10.1061/9780784486931.051" target="_blank" rel="noopener">DOI</a></div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <div class="t">Assessing Low Impact Development practices performance under various storms in a highly-developed urban area</div>
+          <div class="a"><b>Razavi, S. G.</b>, &amp; Clark, S. E.</div>
+          <div class="v">International Low Impact Development Conference, Jacksonville, FL, USA</div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <div class="t">Horton infiltration equation parameters derived from a single soil-moisture sensor</div>
+          <div class="a">Clark, S. E., &amp; <b>Razavi, S. G.</b></div>
+          <div class="v">World Environmental and Water Resources Congress, Mobile, AL, USA</div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <div class="t">Integrating urban development impacts on infiltration into hydraulic and flood modeling</div>
+          <div class="a">Strohm, N., <b>Razavi, S. G.</b>, Clark, S. E., &amp; Adhikari, B.</div>
+          <div class="v">World Environmental and Water Resources Congress, Mobile, AL, USA</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== CONTACT ===================== -->
-  <section id="contact">
-    <div class="eyebrow">Get in touch</div>
-    <h2>Contact</h2>
-    <p>School of Science, Engineering, and Technology<br>Penn State Harrisburg, Middletown, PA</p>
-    <div class="contact">
-      <a class="btn" href="https://scholar.google.com/citations?user=1Af0sUIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-      <a class="btn" href="https://github.com/razavygh" target="_blank" rel="noopener">GitHub</a>
-      <!-- Add your email:  <a class="btn" href="mailto:YOUR_ID@psu.edu">Email</a> -->
+  <!-- CV -->
+  <section id="cv">
+    <div class="kicker">Curriculum Vitae</div>
+    <h2>Curriculum Vitae</h2>
+
+    <div class="cv-block">
+      <h3>Education</h3>
+      <div>
+        <div class="entry"><div class="row"><span class="role">Ph.D. in Engineering Systems</span><span class="date">Expected 2029</span></div><div class="org">The Pennsylvania State University, Harrisburg, PA, USA</div><div class="note">GPA: 4.00 / 4.00</div></div>
+        <div class="entry"><div class="row"><span class="role">M.Sc. in Civil and Environmental Engineering</span><span class="date">2020</span></div><div class="org">University of Tehran, Tehran, Iran</div><div class="note">GPA: 3.77 / 4.00 (16.88 / 20)</div></div>
+        <div class="entry"><div class="row"><span class="role">B.Sc. in Civil Engineering</span><span class="date">2017</span></div><div class="org">Babol Noshirvani University of Technology, Babol, Iran</div></div>
+      </div>
     </div>
+
+    <div class="cv-block">
+      <h3>Research Experience</h3>
+      <div>
+        <div class="entry">
+          <div class="row"><span class="role">Graduate Research Assistant</span><span class="date">2025 – Present</span></div>
+          <div class="org">The Pennsylvania State University, Harrisburg, PA, USA</div>
+          <ul>
+            <li>Develop SWMM/PCSWMM-based hydrologic and hydraulic models to evaluate flood-mitigation strategies in a highly developed urban area, assessing the effects of rainfall pattern, soil compaction, and LID practices under various storms.</li>
+            <li>Formulate a source-area-based, feasibility-constrained optimization framework for green stormwater infrastructure to improve urban drainage performance.</li>
+            <li>Build a simulation framework that tests infiltration-recovery assumptions and discriminates between competing infiltration models.</li>
+            <li>Derive Horton infiltration equation parameters from a single soil-moisture sensor and integrate urban-development impacts on infiltration into hydraulic and flood models.</li>
+            <li>Contributed to an international benchmark comparison of nature-based retrofitting strategies for urban drainage networks (<em>Water Research</em>, 2026).</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="row"><span class="role">Graduate Researcher (M.Sc. Thesis)</span><span class="date">2017 – 2020</span></div>
+          <div class="org">University of Tehran, Tehran, Iran</div>
+          <ul>
+            <li>Developed optimal consequence-management strategies for pollution intrusion into water distribution networks, accounting for demand variation and pipeline leakage.</li>
+            <li>Assessed community resilience and consequence management of pollution intrusion in a water distribution network case study.</li>
+            <li>Co-authored a book chapter on rainwater harvesting and green roofs (Wiley, 2021).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Teaching &amp; Mentoring</h3>
+      <div>
+        <div class="entry"><div class="row"><span class="role">Research Mentor, Graduate and Undergraduate Students</span><span class="date">Fall 2026</span></div><div class="org">Penn State Harrisburg</div><div class="note">Mentees: Noshin Tarannum, Blake Wolfe, and Nathan Donahue.</div></div>
+        <div class="entry"><div class="row"><span class="role">Research Mentor, Undergraduate Student</span><span class="date">Spring 2026</span></div><div class="org">Penn State Harrisburg</div><div class="note">Mentee: Olga Belousov.</div></div>
+        <div class="entry"><div class="row"><span class="role">Teaching Assistant, Fluid Mechanics</span><span class="date">Spring 2026</span></div><div class="org">Penn State Harrisburg</div></div>
+        <div class="entry"><div class="row"><span class="role">Lecturer, Hydraulics of Open Channel Flow and Fluid Mechanics</span><span class="date">2023 – 2025</span></div><div class="org">Salehan Institute of Higher Education, Qaemshahr, Iran</div></div>
+        <div class="entry"><div class="row"><span class="role">Online English Instructor</span><span class="date">2023 – 2025</span></div><div class="org">Rah Amuz Danesh Iranian (CLE) Language Institute, Iran</div></div>
+        <div class="entry"><div class="row"><span class="role">Teaching Assistant, Concrete Structures Design</span><span class="date">2016 – 2017</span></div><div class="org">Babol Noshirvani University of Technology</div></div>
+        <div class="entry"><div class="row"><span class="role">Teaching Assistant, Strength of Materials and Steel Structures Design</span><span class="date">2015 – 2016</span></div><div class="org">Babol Noshirvani University of Technology</div></div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Awards &amp; Certificates</h3>
+      <ul class="awards">
+        <li><span class="y">2026</span><span>ASCE Central Pennsylvania Section Student Scholarship Recipient</span></li>
+        <li><span class="y">2026</span><span>Graduate Assistant Teaching Academy Program, Penn State Harrisburg</span></li>
+        <li><span class="y">2025</span><span>Full Scholarship, Ph.D. in Engineering Systems Program, Penn State Harrisburg</span></li>
+        <li><span class="y">2022</span><span>First Place, “Best Ideas” Competition (Water Loss Subgroup), Iran Water and Wastewater Association</span></li>
+        <li><span class="y">2020</span><span>Top Mark in M.Sc. Thesis, School of Civil Engineering, University of Tehran</span></li>
+        <li><span class="y">2019</span><span>First Place, “Recall for Practical Reusing Greywater Ideas in Urban Areas” Competition, Iran Water and Wastewater Association</span></li>
+        <li><span class="y">2019</span><span>Participation Certificate, Cewas Switzerland Water Business Ideation Workshop, University of Tehran</span></li>
+        <li><span class="y">2017</span><span>Full Scholarship, M.Sc. Program, School of Civil Engineering, University of Tehran</span></li>
+      </ul>
+    </div>
+
+    <div class="cv-block">
+      <h3>Service &amp; Leadership</h3>
+      <div>
+        <div class="entry"><div class="row"><span class="role">Graduate Council Member</span><span class="date">2026 – 2027</span></div><div class="org">Penn State Harrisburg</div><div class="note">Selected to serve on the University Graduate Council, which provides institutional oversight and decision-making on graduate education matters following the restructuring of the Assistant Dean for Graduate Studies role.</div></div>
+        <div class="entry"><div class="row"><span class="role">President, Graduate and Professional Student Council (GPSC)</span><span class="date">2026 – 2027</span></div><div class="org">Penn State Harrisburg</div></div>
+        <div class="entry"><div class="row"><span class="role">Paper and Abstract Reviewer</span><span class="date">March 2027</span></div><div class="org">ASCE Mega Conference, Philadelphia, PA</div></div>
+        <div class="entry"><div class="row"><span class="role">Reviewer</span><span class="date">April 2026</span></div><div class="org">Penn State Undergraduate Research Exhibition</div></div>
+        <div class="entry"><div class="row"><span class="role">Volunteer Global Ambassador</span><span class="date"></span></div><div class="org">Penn State Harrisburg</div><div class="note">Supported international students and assisted with the organization of international and cross-cultural events on campus.</div></div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Professional Experience</h3>
+      <div>
+        <div class="entry"><div class="row"><span class="role">Executive Member, 2nd National Conference on Water Consumption Management, Loss Reduction and Reuse</span><span class="date">2019</span></div><div class="org">University of Tehran, Tehran, Iran</div></div>
+        <div class="entry"><div class="row"><span class="role">Intern, Shahr-Ashoob3 Construction Project</span><span class="date">2016</span></div><div class="org">Kanigeran Company, Sari, Iran</div></div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Memberships</h3>
+      <ul class="plain">
+        <li>American Society of Civil Engineers (ASCE), Student Member</li>
+        <li>Environmental and Water Resources Institute (EWRI), ASCE</li>
+        <li>ASCE Central Pennsylvania Section</li>
+        <li>ASCE-EWRI UWRRC Stormwater Modeling Committee, Member</li>
+        <li>Iran Water and Wastewater Association (IWWA)</li>
+      </ul>
+    </div>
+
+    <div class="cv-block">
+      <h3>Skills &amp; Languages</h3>
+      <dl class="skills">
+        <dt>Hydrologic / Hydraulic Modeling</dt><dd>SWMM, PCSWMM, EPANET, WaterGEMS, SewerGEMS</dd>
+        <dt>Programming &amp; Data Analysis</dt><dd>Python, MATLAB, Excel/VBA, Minitab, SPSS</dd>
+        <dt>Engineering / CAD</dt><dd>Civil 3D, AutoCAD, ETABS</dd>
+        <dt>Other Software</dt><dd>Mendeley, Expert Choice, Microsoft Office</dd>
+        <dt>Languages</dt><dd>Persian (Native), English (Fluent), French (A1)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="kicker">Get in Touch</div>
+    <h2>Contact</h2>
+    <p>I am glad to hear from researchers, practitioners, and students interested in urban stormwater, flood modeling, and green infrastructure.</p>
+    <div class="contact-cards">
+      <a class="ccard" href="mailto:sbr5841@psu.edu"><small>Email</small><span>sbr5841@psu.edu</span></a>
+      <a class="ccard" href="https://scholar.google.com/citations?user=1Af0sUIAAAAJ&hl=en" target="_blank" rel="noopener"><small>Scholar</small><span>Google Scholar profile</span></a>
+      <a class="ccard" href="cv.pdf" target="_blank" rel="noopener"><small>CV</small><span>Download PDF</span></a>
+    </div>
+    <footer><span>© 2026 Seyed Ghasem Razavi</span><span>Penn State Harrisburg</span></footer>
   </section>
 
 </main>
+</div>
 
-<footer>© 2026 Seyed Ghasem Razavi</footer>
-
+<script>
+  // Highlight the current section in the sidebar
+  const links=[...document.querySelectorAll('nav.toc a')];
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-35% 0px -60% 0px'});
+  document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+</script>
 </body>
 </html>
